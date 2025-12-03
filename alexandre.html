@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Александр II - Царь-Освободитель | Историческая кампания</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #f0f0f0;
+            line-height: 1.6;
+        }
+
+        /* Modern Header with Gradient */
+        .modern-header {
+            background: linear-gradient(rgba(22, 33, 62, 0.9), rgba(22, 33, 62, 0.9)), 
+                        url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Alexander_II_by_Sergei_Levitsky_%281860-1861%29.jpg/1200px-Alexander_II_by_Sergei_Levitsky_%281860-1861%29.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 5px solid #e94560;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modern-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(233, 69, 96, 0.2) 0%, transparent 50%);
+        }
+
+        .modern-header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #f0f0f0, #e94560);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .modern-subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            color: #b8b8d1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.15), rgba(0, 0, 0, 0.1));
+            border-left: 5px solid #e94560;
+            padding: 25px;
+            max-width: 800px;
+            margin: 30px auto;
+            border-radius: 0 10px 10px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .highlight-box p {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #f0f0f0;
+        }
+
+        /* Campaign Section Style */
+        .campaign-section {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .campaign-intro {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .campaign-intro h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #e94560;
+            position: relative;
+            display: inline-block;
+        }
+
+        .campaign-intro h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #e94560;
+        }
+
+        .campaign-intro p {
+            font-size: 1.2rem;
+            color: #b8b8d1;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        /* Modern Card Design */
+        .modern-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .modern-card {
+            background: linear-gradient(145deg, #1f1f3a, #1a1a2e);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(233, 69, 96, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modern-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #e94560, #0f3460);
+        }
+
+        .modern-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(233, 69, 96, 0.2);
+            border-color: rgba(233, 69, 96, 0.3);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: #e94560;
+            margin-bottom: 20px;
+        }
+
+        .modern-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #f0f0f0;
+        }
+
+        .modern-card p {
+            color: #b8b8d1;
+            margin-bottom: 20px;
+        }
+
+        .card-date {
+            display: inline-block;
+            background: rgba(233, 69, 96, 0.2);
+            color: #e94560;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Photos Section */
+        .photos-section {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .photo-card {
+            background: linear-gradient(145deg, #1f1f3a, #1a1a2e);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(233, 69, 96, 0.1);
+        }
+
+        .photo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(233, 69, 96, 0.2);
+        }
+
+        .photo-image {
+            height: 250px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .photo-content {
+            padding: 25px;
+        }
+
+        .photo-title {
+            color: #e94560;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .photo-title i {
+            font-size: 1.2rem;
+        }
+
+        .photo-text {
+            color: #b8b8d1;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Timeline with Modern Design */
+        .modern-timeline {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .modern-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, #e94560, #0f3460);
+        }
+
+        .timeline-item {
+            margin-bottom: 50px;
+            position: relative;
+            width: 50%;
+            padding-right: 40px;
+        }
+
+        .timeline-item:nth-child(even) {
+            margin-left: 50%;
+            padding-left: 40px;
+            padding-right: 0;
+        }
+
+        .timeline-content {
+            background: linear-gradient(145deg, #1f1f3a, #1a1a2e);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border-left: 4px solid #e94560;
+        }
+
+        .timeline-year {
+            display: inline-block;
+            background: linear-gradient(90deg, #e94560, #ff6b8b);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        .modern-footer {
+            background: #0f3460;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 80px;
+            border-top: 1px solid rgba(233, 69, 96, 0.3);
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #f0f0f0;
+        }
+
+        .footer-text {
+            color: #b8b8d1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .modern-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .modern-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .modern-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modern-timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 50px;
+                padding-right: 0;
+            }
+
+            .timeline-item:nth-child(even) {
+                margin-left: 0;
+                padding-left: 50px;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        /* Стиль для тегов img */
+           /* Стиль для тегов img */
+.photo-img-tag {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Обновленный стиль для photo-card */
+.photo-card {
+    background: linear-gradient(145deg, #1f1f3a, #1a1a2e);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(233, 69, 96, 0.1);
+}
+
+/* Удалите старый photo-image стиль */
+.photo-image {
+    display: none; /* или удалите этот класс */
+}
+    </style>
+</head>
+<body>
+    <!-- Modern Header -->
+    <header class="modern-header">
+        <h1 class="fade-in">Александр II</h1>
+        <div class="modern-subtitle fade-in">Царь-Освободитель и его великие реформы</div>
+        
+        <div class="highlight-box fade-in">
+            <p>Александр II изменил Россию навсегда. Его реформы дали свободу миллионам людей и создали новую страну.</p>
+            <p style="margin-top: 15px;">Это история царя, который освободил крестьян и начал модернизацию России.</p>
+        </div>
+    </header>
+
+    <!-- Campaign Introduction -->
+    <section class="campaign-section">
+        <div class="campaign-intro">
+            <h2>Историческая кампания</h2>
+            <p>Изучение Александра II показывает, как один человек может изменить целую страну. Его реформы до сих пор влияют на Россию.</p>
+            
+            <div class="modern-card" style="max-width: 800px; margin: 0 auto;">
+                <div class="card-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h3>Путь к свободе миллионов</h3>
+                <p>Стратегия Александра II по освобождению крепостных и модернизации России. Как он изменил страну за 26 лет правления.</p>
+                <p style="color: #e94560; font-weight: 600; margin-top: 15px;">23 миллиона человек получили свободу</p>
+            </div>
+        </div>
+
+        <!-- Modern Cards -->
+        <div class="modern-cards">
+            <div class="modern-card fade-in">
+                <div class="card-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Освобождение крестьян</h3>
+                <p>1861 год стал поворотным моментом. Александр II дал свободу более 23 миллионам крепостных, изменив социальную структуру России навсегда.</p>
+                <div class="card-date">1861</div>
+            </div>
+
+            <div class="modern-card fade-in">
+                <div class="card-icon">
+                    <i class="fas fa-balance-scale"></i>
+                </div>
+                <h3>Судебная реформа</h3>
+                <p>В 1864 году Россия получила современную судебную систему с присяжными заседателями и открытыми процессами.</p>
+                <div class="card-date">1864</div>
+            </div>
+
+            <div class="modern-card fade-in">
+                <div class="card-icon">
+                    <i class="fas fa-landmark"></i>
+                </div>
+                <h3>Земская реформа</h3>
+                <p>Создание местного самоуправления (земств) дало регионам возможность решать свои проблемы самостоятельно.</p>
+                <div class="card-date">1864</div>
+            </div>
+        </div>
+    </section>
+
+     <!-- Photos Section with Text -->
+<section class="photos-section">
+    <div class="campaign-intro">
+        <h2>Александр II: Личность и жизнь</h2>
+        <p>Фотографии и факты из жизни царя-освободителя</p>
+    </div>
+
+    <div class="photo-grid">
+        <div class="photo-card fade-in">
+            <img src="images/photo1.jpg" alt="Молодой Александр II" class="photo-img-tag">
+            <div class="photo-content">
+                <h3 class="photo-title"><i class="fas fa-user-tie"></i> Молодой император</h3>
+                <p class="photo-text">Александр II стал царём в 1855 году в возрасте 36 лет. На этой фотографии он в начале своего правления.</p>
+            </div>
+        </div>
+
+        <div class="photo-card fade-in">
+            <img src="images/photo2.jpg" alt="Александр II официальный портрет" class="photo-img-tag">
+            <div class="photo-content">
+                <h3 class="photo-title"><i class="fas fa-crown"></i> Царь-реформатор</h3>
+                <p class="photo-text">В период Великих реформ (1860-е годы). Александр II понимал, что Россия нуждается в изменениях.</p>
+            </div>
+        </div>
+
+        <div class="photo-card fade-in">
+            <img src="images/photo3.jpg" alt="Александр II последние годы" class="photo-img-tag">
+            <div class="photo-content">
+                <h3 class="photo-title"><i class="fas fa-history"></i> Последние годы</h3>
+                <p class="photo-text">Фотография более поздних лет. Несмотря на великие реформы, последние годы правления были трудными.</p>
+            </div>
+        </div>
+    </div>
+ </section>
+    <!-- Modern Timeline -->
+    <section class="modern-timeline">
+        <div class="campaign-intro">
+            <h2>Хронология правления</h2>
+            <p>Важные даты и события эпохи Александра II</p>
+        </div>
+        
+        <div class="timeline-item fade-in">
+            <div class="timeline-content">
+                <div class="timeline-year">1855</div>
+                <h3>Начало правления</h3>
+                <p>Александр II становится императором во время Крымской войны. Понимает необходимость реформ для модернизации России.</p>
+            </div>
+        </div>
+        
+        <div class="timeline-item fade-in">
+            <div class="timeline-content">
+                <div class="timeline-year">1861</div>
+                <h3>Отмена крепостного права</h3>
+                <p>Манифест об освобождении крестьян меняет социальную структуру России. 23 миллиона человек получают личную свободу.</p>
+            </div>
+        </div>
+        
+        <div class="timeline-item fade-in">
+            <div class="timeline-content">
+                <div class="timeline-year">1864</div>
+                <h3>Судебная и земская реформы</h3>
+                <p>Создание современной судебной системы и органов местного самоуправления. Россия становится ближе к европейским стандартам.</p>
+            </div>
+        </div>
+        
+        <div class="timeline-item fade-in">
+            <div class="timeline-content">
+                <div class="timeline-year">1874</div>
+                <h3>Военная реформа</h3>
+                <p>Введение всеобщей воинской повинности вместо рекрутских наборов. Армия становится более современной и эффективной.</p>
+            </div>
+        </div>
+        
+        <div class="timeline-item fade-in">
+            <div class="timeline-content">
+                <div class="timeline-year">1881</div>
+                <h3>Трагический конец</h3>
+                <p>Александр II погибает от рук террористов из организации "Народная воля". Эпоха Великих реформ заканчивается.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="modern-footer">
+        <div class="footer-logo">Александр II</div>
+        <p class="footer-text">Историческая кампания по изучению великих реформ и их влияния на современную Россию. Царь-Освободитель, изменивший миллионы жизней.</p>
+        <p style="color: #b8b8d1; margin-top: 20px;">© 2023 Исторический проект. Все материалы для образовательных целей.</p>
+    </footer>
+
+    <script>
+        // Add fade-in animation to elements on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with the 'fade-in' class
+        document.addEventListener('DOMContentLoaded', () => {
+            const fadeElements = document.querySelectorAll('.modern-card, .timeline-item, .photo-card');
+            fadeElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
